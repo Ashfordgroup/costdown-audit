@@ -3,130 +3,317 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Buyer's Edge Cost-Down Audit — A Fixed-Price Review of What Your Shop Pays for Materials</title>
-<meta name="description" content="A fixed-price audit of a machine shop's purchasing: where you're overpaying, named alternate sources, should-cost checks, and the actions to take. $495–$995 once. No percentage of savings, no 36-month contract.">
+<title>The Buyer's Edge Cost-Down Audit — A Fixed-Fee Review of What Your Company Pays for Materials. No Software. No Contract.</title>
+<meta name="description" content="A fixed-fee audit of a manufacturer's purchasing, delivered as one verified report: where you're paying above market, named alternate sources, should-cost checks, and the actions to take. $495–$995 once. No software to install, no percentage of savings, no 36-month contract.">
 <style>
-  :root{--ink:#17222e;--mut:#5a6a7a;--line:#d8dee5;--accent:#1f5fa8;--accent2:#e8a020;--bg:#f6f7f9;--card:#fff}
+  :root{
+    --ink:#131e2a; --mut:#54657a; --line:#d9dfe6;
+    --navy:#0c1622; --navy2:#16334f; --blue:#1f5fa8; --blue-d:#184a85;
+    --amber:#e8a020; --amber-d:#b97c10;
+    --bg:#f4f6f8; --card:#ffffff; --tint:#eef3f8;
+  }
   *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
-  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
-  header{background:var(--ink);color:#fff;padding:14px 0}
-  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  .brand{font-weight:700;letter-spacing:.02em}
-  .brand span{color:var(--accent2)}
-  header a{color:#fff;text-decoration:none;font-size:.95rem;border:1px solid #ffffff55;padding:7px 14px;border-radius:6px}
-  .hero{padding:52px 0 34px}
-  h1{font-size:2.15rem;line-height:1.18;margin:0 0 14px}
-  h1 em{font-style:normal;color:var(--accent)}
-  .sub{font-size:1.13rem;color:var(--mut);max-width:640px;margin:0 0 22px}
-  .cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:8px}
-  .cta:hover{background:#184a85}
-  .fineprint{font-size:.88rem;color:var(--mut);margin-top:10px}
-  section{padding:26px 0}
-  h2{font-size:1.4rem;margin:0 0 14px}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
-  .card h3{margin:0 0 8px;font-size:1.05rem}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  a{color:var(--blue)}
+
+  /* ---------- header ---------- */
+  header{position:absolute;top:0;left:0;right:0;z-index:5}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap}
+  .brand{font-weight:800;letter-spacing:.14em;color:#fff;font-size:.95rem}
+  .brand span{color:var(--amber)}
+  header a.nav{color:#fff;text-decoration:none;font-size:.92rem;font-weight:600;border:1px solid rgba(255,255,255,.45);padding:8px 16px;border-radius:6px}
+  header a.nav:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 62%,#1d4e79 100%);color:#fff;padding:128px 0 72px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-140px;top:-140px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(232,160,32,.22),rgba(232,160,32,0) 68%)}
+  .eyebrow{font-size:.82rem;font-weight:700;letter-spacing:.22em;color:var(--amber);margin:0 0 18px;text-transform:uppercase}
+  h1{font-size:2.9rem;line-height:1.12;margin:0 0 20px;max-width:820px;font-weight:800;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--amber)}
+  .hero .sub{font-size:1.2rem;color:#cfdce9;max-width:700px;margin:0 0 30px}
+  .hero .sub strong{color:#fff}
+  .cta{display:inline-block;background:var(--amber);color:#1a1206;text-decoration:none;font-weight:700;font-size:1.05rem;padding:15px 30px;border-radius:8px;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+  .cta:hover{background:#f2b13d}
+  .cta.blue{background:var(--blue);color:#fff;box-shadow:none}
+  .cta.blue:hover{background:var(--blue-d)}
+  .hero .fineprint{font-size:.95rem;color:#9fb4c8;margin-top:16px}
+  .hero .fineprint strong{color:#e7eef5}
+
+  /* ---------- no-software strip ---------- */
+  .strip{background:#fff;border-bottom:1px solid var(--line)}
+  .strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0}
+  .strip .cell{padding:24px 20px;border-left:1px solid var(--line)}
+  .strip .cell:first-child{border-left:none}
+  .strip .x{font-weight:800;font-size:1.02rem;margin:0 0 4px}
+  .strip .x::before{content:"✕  ";color:var(--amber-d);font-weight:800}
+  .strip p{margin:0;color:var(--mut);font-size:.93rem}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0 8px}
+  .kicker{font-size:.8rem;font-weight:700;letter-spacing:.2em;color:var(--blue);text-transform:uppercase;margin:0 0 10px}
+  h2{font-size:1.85rem;line-height:1.22;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
+  .lead{font-size:1.08rem;color:var(--mut);max-width:760px;margin:0 0 28px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:0 1px 3px rgba(19,30,42,.05)}
+  .card h3{margin:0 0 8px;font-size:1.08rem}
   .card p{margin:0;color:var(--mut);font-size:.97rem}
-  ol.steps{padding-left:1.2em;color:var(--ink)}
-  ol.steps li{margin-bottom:10px}
-  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line)}
-  th{background:#eef2f6}
-  tr:last-child td{border-bottom:none}
-  .price{font-weight:700;white-space:nowrap}
-  .band{background:#fff7e8;border:1px solid #ecd9ac;border-radius:10px;padding:18px 20px}
-  .band h2{margin-top:0}
-  details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:10px}
-  summary{font-weight:600;cursor:pointer}
-  details p{color:var(--mut);margin:8px 0 2px}
-  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);font-size:.9rem}
-  footer a{color:var(--accent)}
+
+  /* ---------- steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;counter-reset:step}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;position:relative}
+  .step .num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:1.05rem;margin-bottom:14px}
+  .step h3{margin:0 0 8px;font-size:1.1rem}
+  .step p{margin:0;color:var(--mut);font-size:.97rem}
+
+  /* ---------- comparison ---------- */
+  .cmp{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(19,30,42,.05)}
+  table.cmp-t{width:100%;border-collapse:collapse;min-width:680px}
+  table.cmp-t th,table.cmp-t td{text-align:left;padding:15px 18px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.98rem}
+  table.cmp-t thead th{background:var(--tint);font-size:1rem}
+  table.cmp-t thead th.us{background:var(--navy);color:#fff}
+  table.cmp-t thead th.us small{display:block;font-weight:600;color:var(--amber);letter-spacing:.06em;font-size:.74rem;text-transform:uppercase;margin-top:2px}
+  table.cmp-t td.us{background:#fdf6e3;font-weight:600}
+  table.cmp-t td.row-h{font-weight:700;color:var(--ink);white-space:nowrap}
+  table.cmp-t tr:last-child td{border-bottom:none}
+  .cmp-note{color:var(--mut);font-size:.92rem;margin-top:12px;max-width:820px}
+
+  /* ---------- pricing ---------- */
+  .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:stretch}
+  .price-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column}
+  .price-card .tier{font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+  .price-card .amount{font-size:2.5rem;font-weight:800;line-height:1;margin:0 0 4px}
+  .price-card .once{color:var(--mut);font-size:.92rem;margin:0 0 16px}
+  .price-card ul{margin:0 0 8px;padding-left:1.15em;color:var(--mut);font-size:.96rem}
+  .price-card li{margin-bottom:7px}
+  .price-card.hot{border:2px solid var(--amber);box-shadow:0 12px 34px rgba(19,30,42,.13);position:relative}
+  .price-card .flag{position:absolute;top:-13px;left:24px;background:var(--amber);color:#1a1206;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:20px}
+  .watch{margin-top:16px;background:var(--navy);color:#dbe6f0;border-radius:12px;padding:22px 26px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .watch h3{margin:0 0 4px;color:#fff;font-size:1.12rem}
+  .watch p{margin:0;font-size:.96rem;max-width:640px}
+  .watch .wprice{font-size:1.7rem;font-weight:800;color:#fff;white-space:nowrap}
+  .watch .wprice small{font-size:.9rem;font-weight:600;color:#9fb4c8}
+
+  /* ---------- faq ---------- */
+  details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:10px}
+  summary{font-weight:700;cursor:pointer;font-size:1.02rem}
+  details p{color:var(--mut);margin:10px 0 2px}
+
+  /* ---------- closing ---------- */
+  .closing{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-radius:16px;padding:48px 40px;margin:64px 0 0;text-align:left}
+  .closing h2{color:#fff;margin-bottom:10px}
+  .closing p{color:#cfdce9;max-width:680px;margin:0 0 24px;font-size:1.05rem}
+
+  footer{padding:34px 0 46px;color:var(--mut);font-size:.9rem;margin-top:56px;border-top:1px solid var(--line)}
+  footer p{max-width:860px;margin:0 0 8px}
+
+  @media (max-width:640px){
+    h1{font-size:2.05rem}
+    .hero{padding:108px 0 54px}
+    .strip .cell{border-left:none;border-top:1px solid var(--line)}
+    .strip .cell:first-child{border-top:none}
+    .closing{padding:36px 24px}
+  }
 </style>
 </head>
 <body>
+
 <header>
   <div class="wrap">
     <div class="brand">THE BUYER'S <span>EDGE</span></div>
-    <a href="https://www.linkedin.com/company/thebuyersedge">The Buyer's Edge on LinkedIn</a>
+    <a class="nav" href="https://www.linkedin.com/company/thebuyersedge">The Buyer's Edge on LinkedIn</a>
   </div>
 </header>
 
-<div class="wrap">
-  <div class="hero">
-    <h1>Know exactly what your shop should be paying for materials — <em>for one fixed price.</em></h1>
-    <p class="sub">The Cost-Down Audit is a professional review of your purchasing — materials, components, tooling, and MRO — delivered as one written report: where you're paying above market, named alternate sources, what your parts should cost, and the exact actions to take. You keep the report and work it yourself.</p>
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">The Buyer's Edge Cost-Down Audit — for manufacturers</p>
+    <h1>Your purchasing is reviewed by a professional buyer. <em>Not another software package.</em></h1>
+    <p class="sub">Mid-size manufacturers don't need one more system to implement, license, and manage. The Cost-Down Audit is a <strong>service</strong>: you hand over purchasing data you already have, and you get back one verified report — where you're paying above market, which suppliers could do better, what your parts should cost, and the exact actions to take.</p>
     <a class="cta" href="https://www.linkedin.com/company/thebuyersedge">Message us on LinkedIn to start</a>
-    <p class="fineprint">$495–$995, once. No percentage of your savings. No 36-month contract. No obligation in asking.</p>
+    <p class="fineprint"><strong>$495–$995, once.</strong> No percentage of your savings. No 36-month contract. You keep 100% of whatever you save — forever.</p>
   </div>
+</div>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="cell"><p class="x">No software to install</p><p>Nothing goes on your servers or your team's machines. There is no platform to learn.</p></div>
+    <div class="cell"><p class="x">No implementation project</p><p>No rollout, no configuration, no change management. The work happens on our side, not yours.</p></div>
+    <div class="cell"><p class="x">No logins for your team</p><p>Nobody at your company gets another password, another dashboard, or another subscription to babysit.</p></div>
+    <div class="cell"><p class="x">No long-term contract</p><p>One fixed fee for one report. Not 36 months of invoice monitoring, not a percentage of anything.</p></div>
+  </div>
+</div>
+
+<div class="wrap">
 
   <section>
-    <h2>What's in the report</h2>
+    <p class="kicker">The deliverable</p>
+    <h2>One report your team can act on the day it lands</h2>
+    <p class="lead">A single written report, in plain English, that is yours to keep — and to work with or without us. Every number in it traces to evidence gathered during your audit: a live quote, a published price, or an index.</p>
     <div class="cards">
       <div class="card"><h3>Spend map</h3><p>Your last 12 months of buying, organized by category and supplier — where the money actually goes, in order of size.</p></div>
-      <div class="card"><h3>Overpayment findings</h3><p>Line by line: the item, what you pay, what it should cost, and the evidence behind the number — a live quote, a published price, or an index.</p></div>
-      <div class="card"><h3>Named alternate sources</h3><p>Real suppliers for your biggest categories, with what they can actually do — capabilities, lead times, minimums. Not just a cheaper catalog number.</p></div>
+      <div class="card"><h3>Overpayment findings</h3><p>Line by line: the item, what you pay, what it should cost, and the evidence behind the number.</p></div>
+      <div class="card"><h3>Named alternate sources</h3><p>Real suppliers for your biggest and most exposed categories, with what they can actually do — capabilities, lead times, minimums. Not just a cheaper catalog number.</p></div>
       <div class="card"><h3>Should-cost checks</h3><p>For your machined and fabricated buys: material + machine time + finishing + margin, built up next to what you pay now.</p></div>
-      <div class="card"><h3>Risk flags</h3><p>Single-source items and spot-priced exposure that can stop your shop or eat a margin — and what a second source looks like.</p></div>
-      <div class="card"><h3>The action list</h3><p>Every finding turned into a specific step, in priority order. Written so you can work it yourself, an afternoon at a time.</p></div>
+      <div class="card"><h3>Risk flags</h3><p>Single-source items, one-mill dependencies, and spot-priced exposure that can stop production or eat a margin — and what a second source looks like.</p></div>
+      <div class="card"><h3>The action list</h3><p>Every finding turned into a specific step, in priority order: call this supplier, ask for this, move this item, re-quote that blanket. Written so your team can work it directly.</p></div>
     </div>
   </section>
 
   <section>
-    <h2>How it works</h2>
-    <ol class="steps">
-      <li><strong>You send one data pull</strong> — 12 months of purchasing detail (a system export, a spreadsheet, or top-supplier invoices) plus a 20-minute call about what you make and which suppliers you'd never switch. About an hour of your time, total.</li>
-      <li><strong>We do the buyer's work</strong> — benchmarking, alternate-source research, should-cost build-ups — to a senior buyer's standard. Every report is reviewed and approved by the practitioner behind The Buyer's Edge (15+ years buying for manufacturers) before it goes out.</li>
-      <li><strong>You get the report in 10 business days</strong> — PDF, plus a 30-minute walkthrough call if you want one. Then it's yours. Act on it with us or without us; nothing else is owed, ever.</li>
-    </ol>
-  </section>
-
-  <section>
-    <h2>Price — fixed, and known before we start</h2>
-    <table>
-      <tr><th>Your annual spend on materials, components, tooling &amp; MRO</th><th>Audit price</th></tr>
-      <tr><td>Up to $250,000</td><td class="price">$495</td></tr>
-      <tr><td>$250,001 – $1,000,000</td><td class="price">$795</td></tr>
-      <tr><td>Over $1,000,000, or more than one site</td><td class="price">$995</td></tr>
-    </table>
-    <p class="fineprint"><strong>Optional — Cost-Down Watch, $149/month:</strong> after an audit, we re-check your audited lines every quarter for price creep, run one new sourcing request per quarter, and send a short written update. Month-to-month, cancel any time.</p>
-  </section>
-
-  <section>
-    <div class="band">
-      <h2>Why fixed-fee instead of "free"?</h2>
-      <p>The big cost-reduction firms charge nothing upfront — then take <strong>50% of everything they find, for 36 months</strong>, under a contract that covers your invoices. On their own worked example, finding $40,000 means you pay $20,000. An independent consultant's diagnostic starts around $10,000.</p>
-      <p>This audit costs $495–$995, once, and we're never paid a share of savings. That's deliberate: an auditor paid a percentage is paid more when the "savings" number is bigger. Ours is paid the same either way — so if the honest finding on an item is "you're already buying this well," that's what your report says.</p>
+    <p class="kicker">How it works</p>
+    <h2>About an hour of your time. Ten business days of ours.</h2>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3>You send one data pull</h3><p>Twelve months of purchasing detail — a PO history or AP export from whatever system you already run, or top-supplier invoices if an export isn't practical — plus a 20-minute call about what you make and which suppliers you'd never switch. No system access, no passwords.</p></div>
+      <div class="step"><span class="num">2</span><h3>We do the buyer's work</h3><p>Benchmarking, alternate-source research, and should-cost build-ups, done to a senior buyer's method. Every report is reviewed and approved by the practitioner behind The Buyer's Edge — 15+ years buying for manufacturers — before it goes out.</p></div>
+      <div class="step"><span class="num">3</span><h3>You get the report</h3><p>Delivered as a PDF in 10 business days, with a 30-minute walkthrough call if you want one. Then it's yours outright. Act on it with your own team; nothing else is owed, ever.</p></div>
     </div>
   </section>
 
   <section>
-    <h2>Straight answers</h2>
+    <p class="kicker">The honest comparison</p>
+    <h2>What a cost review actually costs you, three ways</h2>
+    <p class="lead">The established firms in this business charge nothing upfront — and take half of everything they find, for three years, under a contract that covers your invoices. Here is the same review, priced three ways.</p>
+    <div class="cmp">
+      <table class="cmp-t">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Contingency firms<br><span style="font-weight:400;color:var(--mut);font-size:.88rem">ERA Group / Schooley Mitchell model</span></th>
+            <th>Independent consultant<br><span style="font-weight:400;color:var(--mut);font-size:.88rem">Fixed-fee diagnostic</span></th>
+            <th class="us">The Buyer's Edge Cost-Down Audit<small>This offer</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="row-h">Upfront cost</td>
+            <td>$0</td>
+            <td>Typically $10,000+</td>
+            <td class="us">$495–$995, once</td>
+          </tr>
+          <tr>
+            <td class="row-h">If $40,000 in savings is found, you pay</td>
+            <td><strong>$20,000</strong> — 50% of savings, per Schooley Mitchell's own published worked example</td>
+            <td>The project fee, whatever the findings</td>
+            <td class="us">The same $495–$995. Nothing more, ever.</td>
+          </tr>
+          <tr>
+            <td class="row-h">Contract term</td>
+            <td>36 months, with your invoices monitored for the full term</td>
+            <td>Project engagement</td>
+            <td class="us">None. One report, one payment.</td>
+          </tr>
+          <tr>
+            <td class="row-h">Who keeps the savings</td>
+            <td>You keep 50% for three years</td>
+            <td>You keep 100%</td>
+            <td class="us">You keep 100% — forever</td>
+          </tr>
+          <tr>
+            <td class="row-h">The auditor's incentive</td>
+            <td>Paid more when the "savings" number is bigger</td>
+            <td>Paid by the day or the project</td>
+            <td class="us">Paid the same either way — so if the honest finding is "you're already buying this well," that's what the report says</td>
+          </tr>
+          <tr>
+            <td class="row-h">Software to run</td>
+            <td>Their monitoring, on your invoices, for 36 months</td>
+            <td>Varies</td>
+            <td class="us">None. A report you keep.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cmp-note">Contingency figures are from the firms' own published material: Schooley Mitchell's service agreement sets the fee at 50% of all savings realized for 36 months, and their worked example prices a $40,000 result at $20,000 in fees. Independent consultant diagnostics for mid-market companies typically start around $10,000.</p>
+  </section>
+
+  <section>
+    <p class="kicker">Pricing</p>
+    <h2>Fixed, and known before we start</h2>
+    <p class="lead">Priced by the size of the spend being reviewed — your annual purchases of materials, components, tooling, and MRO. One payment, before work begins. No percentage of savings, no renewal, no invoice monitoring.</p>
+    <div class="prices">
+      <div class="price-card">
+        <p class="tier">Core</p>
+        <p class="amount">$495</p>
+        <p class="once">one time · annual spend up to $250,000</p>
+        <ul>
+          <li>The full report: all six parts, one site</li>
+          <li>Spend map &amp; overpayment findings with evidence</li>
+          <li>Named alternate sources for top categories</li>
+          <li>Should-cost checks &amp; risk flags</li>
+          <li>Prioritized action list</li>
+        </ul>
+      </div>
+      <div class="price-card hot">
+        <span class="flag">The mid-size fit</span>
+        <p class="tier">Full</p>
+        <p class="amount">$795</p>
+        <p class="once">one time · annual spend $250,001 – $1,000,000</p>
+        <ul>
+          <li>The full report: all six parts, one site</li>
+          <li>Every category benchmarked against the live market</li>
+          <li>Should-cost checks on machined &amp; fabricated buys</li>
+          <li>Single-source &amp; risk review across all categories</li>
+          <li>30-minute walkthrough call included</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <p class="tier">Full+</p>
+        <p class="amount">$995</p>
+        <p class="once">one time · annual spend over $1,000,000, or more than one site</p>
+        <ul>
+          <li>The full report: all six parts</li>
+          <li>Multi-site spend consolidated in one report</li>
+          <li>Cross-site supplier overlap &amp; leverage findings</li>
+          <li>30-minute walkthrough call included</li>
+        </ul>
+      </div>
+    </div>
+    <div class="watch">
+      <div>
+        <h3>Optional — Cost-Down Watch</h3>
+        <p>After an audit, we re-check your audited spend lines every quarter for price creep, run one new sourcing request per quarter, and send a short written update. Month-to-month; cancel any time. Most of what contingency firms charge 50% of savings to watch — watched for a flat monthly fee.</p>
+      </div>
+      <div class="wprice">$149<small> /month</small></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">Straight answers</p>
+    <h2>Before you ask</h2>
+    <details><summary>We already run an ERP. Doesn't it do this?</summary>
+      <p>Your ERP records what you paid. It does not check that price against the live market, research which other suppliers can make the part, or build a should-cost from material and machine time. The audit works off the purchasing export your current system already produces — there is nothing to integrate and nothing new to run.</p></details>
     <details><summary>Do you guarantee savings?</summary>
-      <p>No — and be careful with anyone who does. We sell a professional review and an evidenced report. Shops that have never had their spend reviewed usually have findings worth acting on, but the report is the product, and every number in it traces to evidence gathered during your audit. If we can't evidence a better price, the report says so.</p></details>
+      <p>No — and be careful with anyone who does. We sell a professional review and an evidenced report. Companies that have never had their spend reviewed line by line usually have findings worth acting on, but the report is the product: every number in it traces to evidence gathered during your audit, and if we can't evidence a better price for an item, the report says so.</p></details>
+    <details><summary>Why not use a contingency firm — they charge nothing upfront?</summary>
+      <p>Because "nothing upfront" becomes 50% of everything found, for 36 months, under a contract that also covers your invoices. On their own worked example, $40,000 found means $20,000 paid. Our most expensive audit is $995, once. And a contingency auditor is paid more when the savings number is bigger; ours is paid the same either way.</p></details>
     <details><summary>Do suppliers pay you anything?</summary>
-      <p>Never. No commissions, rebates, referral fees, or placement money from any supplier. If a supplier is named in your report, the evidence put them there.</p></details>
+      <p>Never. No commissions, rebates, referral fees, or placement money from any supplier, ever. If a supplier is named in your report, it's because the evidence put them there.</p></details>
     <details><summary>What happens to our purchasing data?</summary>
-      <p>It's used for your audit only — never shared, sold, pooled, or shown to another client or a supplier. We'll sign your NDA before data changes hands if you want one.</p></details>
+      <p>It's used for your audit only — never shared, sold, pooled, or shown to another client or a supplier. Supplier names from your company are never disclosed. We'll sign your NDA before data changes hands if you want one.</p></details>
+    <details><summary>What format does our data need to be in?</summary>
+      <p>Whatever you have. A system export is best; a spreadsheet works; a stack of top-supplier invoices works. If it needs cleaning, that's our job — data cleanup is part of the audit, not a reason to charge more.</p></details>
+    <details><summary>Do you negotiate with our suppliers for us?</summary>
+      <p>Not inside the audit. The report gives you the evidence and the exact asks, written for your team to use. Companies that want ongoing help use Cost-Down Watch ($149/month) or ask about a separate engagement — always quoted flat, never as a percentage.</p></details>
     <details><summary>Is this a GPO or a membership?</summary>
       <p>No. No membership, no network, no rebates, no group purchasing — and not affiliated with Buyers Edge Platform or any GPO. It's one audit, one report, one price.</p></details>
-    <details><summary>What if our records are a mess?</summary>
-      <p>Then you're normal. A system export is best, a spreadsheet works, a stack of invoices works. Cleaning the data is part of the audit, not a reason to charge more.</p></details>
-    <details><summary>Do you negotiate with our suppliers for us?</summary>
-      <p>Not inside the audit — the report gives you the evidence and the exact asks. Shops that want ongoing help use Cost-Down Watch ($149/month) or ask about a separate engagement, always quoted flat, never as a percentage.</p></details>
   </section>
 
-  <section>
-    <h2>Start with a message</h2>
-    <p>Message <a href="https://www.linkedin.com/company/thebuyersedge"><strong>The Buyer's Edge on LinkedIn</strong></a> with "Cost-Down Audit" and roughly what you spend a year on materials and supplies. You'll get a reply with the tier that fits, the data checklist, and a start date.</p>
-    <a class="cta" href="https://www.linkedin.com/company/thebuyersedge">Message The Buyer's Edge</a>
-  </section>
+  <div class="closing">
+    <h2>Start with a message, not a sales process</h2>
+    <p>Message The Buyer's Edge on LinkedIn with "Cost-Down Audit" and roughly what your company spends a year on materials and supplies. You'll get a reply with the tier that fits, the data checklist, and a start date. No call required to begin, and no obligation in asking.</p>
+    <a class="cta" href="https://www.linkedin.com/company/thebuyersedge">Message The Buyer's Edge on LinkedIn</a>
+  </div>
+
 </div>
 
 <footer>
   <div class="wrap">
-    <p>The Buyer's Edge Cost-Down Audit — for machine shops and small manufacturers. The report is the product: no percentage of savings is charged, no supplier pays us anything, and your data is never shared. This is an evidence-based review, not a guarantee of savings or of any supplier's pricing or performance.</p>
+    <p>The Buyer's Edge Cost-Down Audit — for manufacturers. The report is the product: no percentage of savings is charged, no supplier pays us anything, and your data is never shared. This is an evidence-based review, not a guarantee of savings or of any supplier's pricing or performance.</p>
+    <p>Not affiliated with Buyers Edge Platform or any GPO.</p>
   </div>
 </footer>
+
 </body>
 </html>
