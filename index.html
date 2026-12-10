@@ -60,6 +60,26 @@
   .card h3{margin:0 0 8px;font-size:1.08rem}
   .card p{margin:0;color:var(--mut);font-size:.97rem}
 
+
+  /* ---------- sample report ---------- */
+  .sample{background:#fff;border:2px solid var(--navy);border-radius:16px;overflow:hidden;box-shadow:0 14px 36px rgba(19,30,42,.12)}
+  .sample-head{background:var(--navy);color:#fff;padding:24px 28px}
+  .sample-head .stamp{display:inline-block;background:var(--amber);color:#1a1206;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.76rem;padding:5px 11px;border-radius:20px;margin-bottom:12px}
+  .sample-head h3{margin:0 0 5px;font-size:1.45rem}
+  .sample-head p{margin:0;color:#cfdce9;font-size:.94rem}
+  .sample-body{padding:28px}
+  .sample-body h4{margin:0 0 12px;font-size:1.05rem}
+  .report-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:0 0 28px;padding:0;list-style:none;counter-reset:report}
+  .report-map li{background:var(--tint);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.92rem;font-weight:650}
+  .report-map li::before{counter-increment:report;content:counter(report) ". ";color:var(--blue);font-weight:800}
+  .finding{border-top:1px solid var(--line);padding-top:24px}
+  .finding h4{font-size:1.18rem}
+  .finding dl{display:grid;grid-template-columns:150px 1fr;gap:10px 18px;margin:0}
+  .finding dt{font-weight:800;color:var(--navy)}
+  .finding dd{margin:0;color:var(--mut)}
+  .sample-note{background:#fdf6e3;border-left:4px solid var(--amber);padding:16px 18px;margin-top:24px;color:var(--ink);font-size:.95rem}
+  @media (max-width:640px){.sample-body{padding:22px}.finding dl{grid-template-columns:1fr;gap:3px}.finding dd{margin-bottom:10px}}
+
   /* ---------- steps ---------- */
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;counter-reset:step}
   .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;position:relative}
@@ -161,6 +181,38 @@
     </div>
   </section>
 
+  <section id="sample-report">
+    <p class="kicker">Sample report</p>
+    <h2>See exactly what lands in your inbox</h2>
+    <p class="lead">This is the worked example from our audit kit, shown so you can judge the structure and detail before you pay. The manufacturer, suppliers, quantities, quotes, and dollar amounts are fictional. It is not a client report, a typical result, or a promise of savings.</p>
+    <article class="sample" aria-label="Fictional sample Cost-Down Audit report">
+      <div class="sample-head">
+        <span class="stamp">Sample — fictional</span>
+        <h3>Supplier Cost-Down Audit</h3>
+        <p>Prepared for: Sample Manufacturer &nbsp;·&nbsp; Period reviewed: illustrative 12 months &nbsp;·&nbsp; Prepared by: The Buyer's Edge</p>
+      </div>
+      <div class="sample-body">
+        <h4>What the complete report contains</h4>
+        <ol class="report-map">
+          <li>Summary</li><li>Spend map</li><li>Findings</li><li>Alternate sources</li>
+          <li>Should-cost checks</li><li>The action list</li><li>What checked out clean</li><li>Basis and limits</li>
+        </ol>
+        <div class="finding">
+          <h4>Sample finding F-1 — 1018 cold-rolled bar, 1.500&quot; round</h4>
+          <dl>
+            <dt>Current state</dt><dd>The sample manufacturer buys 38,400 lb a year from one regional distributor at $0.86/lb, spot-priced, with no blanket agreement. Illustrative annual spend: about $33,024.</dd>
+            <dt>Evidence</dt><dd>The sample benchmark for this size and quantity band is $0.71/lb. Two sample alternates are shown at $0.72/lb and $0.74/lb for the same specification and annual volume under a blanket PO with monthly releases. In a real report, this section cites the source and date for each benchmark or quote.</dd>
+            <dt>Alternate sources</dt><dd><strong>Sample Alternate A</strong> — stocking distributor, $0.72/lb blanket, two-day lead time. <strong>Sample Alternate B</strong> — service center with in-house sawing, $0.74/lb blanket, next-day delivery on releases. A real report names the suppliers and records the capability evidence gathered during the audit.</dd>
+            <dt>The ask</dt><dd>Move the item to a 12-month blanket PO at a confirmed quoted price, or present the evidence to the incumbent and ask for blanket pricing.</dd>
+            <dt>Estimated effect</dt><dd>Sample arithmetic only: ($0.86 − $0.72) × 38,400 lb = about $5,376 a year at the stated volume, if a blanket were actually placed at that price. A real finding labels its estimate the same way and keeps price findings, risk or cost-avoidance findings, and competitively priced spend separate.</dd>
+            <dt>Risk note</dt><dd>The item is also single-source and spot-priced against a moving steel index, so the report flags supply and price exposure alongside the price comparison.</dd>
+          </dl>
+          <p class="sample-note"><strong>No result is promised.</strong> Your report may find a better evidenced price, a risk worth fixing, or that an item is already competitively priced. The same report structure is used for Core $495, Full $795, and Full+ $995; the tier follows the spend and number of sites reviewed.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
   <section>
     <p class="kicker">How it works</p>
     <h2>About an hour of your time. Ten business days of ours.</h2>
@@ -238,7 +290,7 @@
         <p class="amount">$495</p>
         <p class="once">one time · annual spend up to $250,000</p>
         <ul>
-          <li>The full report: all six parts, one site</li>
+          <li>The complete report shown above, one site</li>
           <li>Spend map &amp; overpayment findings with evidence</li>
           <li>Named alternate sources for top categories</li>
           <li>Should-cost checks &amp; risk flags</li>
@@ -251,7 +303,7 @@
         <p class="amount">$795</p>
         <p class="once">one time · annual spend $250,001 – $1,000,000</p>
         <ul>
-          <li>The full report: all six parts, one site</li>
+          <li>The complete report shown above, one site</li>
           <li>Every category benchmarked against the live market</li>
           <li>Should-cost checks on machined &amp; fabricated buys</li>
           <li>Single-source &amp; risk review across all categories</li>
@@ -263,7 +315,7 @@
         <p class="amount">$995</p>
         <p class="once">one time · annual spend over $1,000,000, or more than one site</p>
         <ul>
-          <li>The full report: all six parts</li>
+          <li>The complete report shown above</li>
           <li>Multi-site spend consolidated in one report</li>
           <li>Cross-site supplier overlap &amp; leverage findings</li>
           <li>30-minute walkthrough call included</li>
