@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split-Spend Finder — free duplicate vendor and hidden-spend check</title>
+<meta name="description" content="Free, ungated, browser-only tool that finds likely duplicate vendor records in a CSV export and ranks them by combined spend, so buyers can see negotiation leverage hidden by split records.">
+<!-- CONFIG (fill in only after verifying the live URLs at deployment):
+     newsletter link: TODO-VERIFIED-URL
+     Cost-Down Audit link: TODO-VERIFIED-URL
+     No link is rendered until those addresses are checked live. -->
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;margin:0 auto;max-width:56rem;padding:1.25rem}
+h1{line-height:1.15;margin-bottom:.25rem}
+.lede{font-size:1.1rem}
+.updated{opacity:.75;font-size:.9rem}
+.warn{border:2px solid #b45309;border-radius:.5rem;padding:.75rem 1rem;margin:1rem 0}
+.panel{border:1px solid #8886;border-radius:.5rem;padding:1rem;margin:1rem 0}
+textarea{width:100%;min-height:9rem;font-family:ui-monospace,Consolas,monospace;font-size:.85rem}
+button{font:inherit;padding:.5rem .9rem;border-radius:.4rem;cursor:pointer;margin:.25rem .25rem .25rem 0}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+table{border-collapse:collapse;width:100%;margin:.5rem 0 1rem}
+th,td{border:1px solid #8886;padding:.4rem .5rem;text-align:left;vertical-align:top}
+.num{text-align:right;white-space:nowrap}
+.group{border:1px solid #8886;border-radius:.5rem;padding:.75rem 1rem;margin:.75rem 0}
+.small{font-size:.9rem;opacity:.85}
+code{font-family:ui-monospace,Consolas,monospace}
+</style>
+</head>
+<body>
+<main>
+<h1>Split-Spend Finder</h1>
+<p class="updated">Last updated: December 10, 2026. Free, no sign-up, no email gate.</p>
+<p class="lede">Find likely duplicate vendor records in your ERP export — ranked by the combined spend they hide, not by how messy the names look.</p>
+
+<p>Most duplicate-vendor cleanups start from the wrong end. They hand you a long list of similar names and leave you to guess which ones matter. In a purchasing department, the record pair that matters is rarely the ugliest typo; it is the supplier you actually buy from every week, split across two or three vendor numbers, so no single record shows what the relationship is really worth. When spend is split that way, a buyer walks into a pricing conversation quoting the smaller number, rebate and volume tiers are calculated against fragments, and a supplier who looks like a minor source on paper may in fact be one of your larger ones. The data to see this already sits in your system. It just needs to be grouped and added up in the right order.</p>
+<p>This tool does that grouping in your own browser. Paste or open a CSV export of your vendor list, ideally with a spend column, in one currency, for a defined period such as the last twelve months, and it compares records on normalized names (punctuation and legal suffixes such as Inc, LLC, and Corp removed), close name spellings that look like typos, shared phone numbers, shared email addresses, company email domains paired with similar names, and postal codes paired with similar names. Records that connect to each other are gathered into one group, every group shows the reasons it was formed, and groups are ranked by combined spend from largest to smallest. Each group also shows the largest single record beside the combined total, because the gap between those two numbers is the point: it is the spend a buyer would miss by looking at only one vendor record.</p>
+<p>Treat every result as a lead for a human to review, never as proof. Two records can share a phone number because they are branches of one company, because a shared service centre answers for several businesses, or because someone copied a record and never updated the details. Separate remit-to addresses, plants, and divisions are often deliberate and entirely legitimate. That is why the output includes a review checklist and an exportable worksheet with a blank decision column, rather than any automatic merging. Nothing here changes your ERP, and nothing you paste leaves this page: there are no uploads, no analytics, and no external requests in this tool. If the combined numbers surprise you, the useful next step is usually a broader look at where spend is fragmented across suppliers, categories, and terms — the kind of review a cost-down audit covers — but the finder itself is complete on its own and asks for nothing in return.</p>
+
+<div class="warn" role="note">
+<strong>Before you paste anything: remove sensitive columns.</strong>
+Delete tax ID, Social Security, bank, routing, IBAN, and account-number columns from your export first. This tool does not need them, and as a second line of defence it drops any column whose header looks like one of those fields and tells you it did so. Vendor name plus spend is enough; phone, email, city, and postal code only improve the matching.
+</div>
+
+<section class="panel" aria-labelledby="run-h">
+<h2 id="run-h">Run it on your vendor list</h2>
+<p class="small">Columns are detected automatically, case-insensitively: an ID or number, a vendor or supplier name (required), spend or amount (optional but strongly recommended), phone, email, city, ZIP or postal code, and address. Processing happens locally in this browser tab.</p>
+<label for="file">Open a CSV file from this computer</label><br>
+<input id="file" type="file" accept=".csv,text/csv,text/plain">
+<p><label for="csv">Or paste CSV text, including the header row</label></p>
+<textarea id="csv" spellcheck="false" placeholder="Vendor ID,Vendor Name,Total Spend,Phone,Email,City,ZIP"></textarea>
+<p>
+<button id="run" type="button">Find split spend</button>
+<button id="sample" type="button">Load fictional sample data</button>
+<button id="clear" type="button">Clear</button>
+<button id="export" type="button" disabled>Export results CSV</button>
+</p>
+<p class="small">The sample companies, phone numbers, and amounts are invented for demonstration. They are not real suppliers and not evidence of what you will find.</p>
+<div id="status" aria-live="polite"></div>
+<div id="results"></div>
+</section>
+
+<section aria-labelledby="export-h">
+<h2 id="export-h">Getting the export out of your ERP</h2>
+<p>You need one row per vendor record, not one row per invoice. In most systems, including Dynamics 365 Business Central and Epicor Kinetic (this tool is independent and is not affiliated with or endorsed by Microsoft or Epicor), that means opening the vendor or supplier list, showing the columns you want, and using the system's standard export to Excel or CSV, then saving that sheet as CSV if needed. Menu names and permissions vary by version and by how your company configured the system, so check your own version's help or ask your system administrator rather than following a menu path copied from the internet.</p>
+<ul>
+<li>Include the vendor number and name, plus phone, email, city, and postal code if they are populated.</li>
+<li>Add spend for one consistent period. If the vendor list has no spend field, run a vendor purchases or payments summary for the same period and join it to the list by vendor number in a spreadsheet. Do not mix periods between records.</li>
+<li>Decide what your spend number means before you rank anything: invoiced, paid, or ordered amounts can differ, and credits may or may not be included. Write the definition on the worksheet you export.</li>
+<li>Remove the sensitive columns listed above, and consider removing contact-person names too. The tool does not use them.</li>
+<li>Keep blocked or inactive vendors in the first pass. An inactive duplicate with recent spend is itself a finding worth a question.</li>
+</ul>
+</section>
+
+<section aria-labelledby="checklist-h">
+<h2 id="checklist-h">Merge-review checklist</h2>
+<p>Work down the ranked list and record a decision for each group. Never auto-merge on the strength of this tool, or any similar one.</p>
+<ol>
+<li><strong>Is the split deliberate?</strong> Branches, plants, divisions, currencies, and separate remit-to addresses can all be legitimate reasons for more than one record. Legitimate splits still belong in one combined number for negotiation, even if the records stay separate.</li>
+<li><strong>Confirm identity outside the ERP.</strong> Check a recent invoice, a quote, or the supplier's own details. A shared phone or a similar name is a clue, not confirmation.</li>
+<li><strong>Ask accounts payable and purchasing.</strong> Open orders, open invoices, payment terms, tax settings, and approval history may sit on different records, and the people who use them daily know why.</li>
+<li><strong>Check what a merge does in your system before doing one.</strong> Microsoft documents that merging duplicate records in Dynamics 365 Business Central requires a specific permission and cannot be undone; other systems have their own rules and limits. Test in a sandbox or test company where you have one, and take whatever backup your administrator recommends.</li>
+<li><strong>Pick the surviving record deliberately</strong> — usually the one with the correct legal name, current terms, and most history — and note where the other record's history will be visible afterwards.</li>
+<li><strong>Fix the cause, not only the records.</strong> Duplicates usually enter through rush vendor setups and unchecked name spellings. A quick search-by-phone and search-by-postal-code step before creating a vendor prevents most repeats.</li>
+<li><strong>Re-run the finder after cleanup</strong> and keep the dated export, so the next review starts from evidence instead of memory.</li>
+</ol>
+</section>
+
+<section aria-labelledby="faq-h">
+<h2 id="faq-h">Frequently asked questions</h2>
+<h3>Does my vendor data get uploaded anywhere?</h3>
+<p>No. The page contains no upload, analytics, fonts, or other external requests. The CSV is read and compared inside your browser tab, and clearing or closing the tab discards it. You can confirm this by loading the page, disconnecting from the network, and running it anyway.</p>
+<h3>Why rank by combined spend instead of similarity?</h3>
+<p>Because cleanup time is limited and leverage follows money. A perfectly obvious duplicate with no purchases changes nothing, while a mid-size supplier split across three records can change a pricing conversation, a volume tier, or a sourcing decision. Ranking by combined spend puts the second case first.</p>
+<h3>Will it catch every duplicate?</h3>
+<p>No, and you should be suspicious of any tool that claims otherwise. Records with unrelated trading names, missing phone and email fields, or heavy abbreviations can slip through, and similar names can occasionally group records that turn out to be different companies. The reasons shown for each group exist so you can judge the evidence quickly.</p>
+<h3>What if I have no spend column?</h3>
+<p>The matching still runs and groups are still shown with their reasons, but every total will be zero and the ranking loses its meaning. Adding even an approximate twelve-month spend column is worth the few minutes it takes.</p>
+<h3>Does finding split spend mean we will save money?</h3>
+<p>Not by itself. A larger, accurate combined number can support a better conversation about pricing, terms, freight, or rebates, and it can also show that current pricing is already fair. No savings amount is promised here, and any outcome depends on your suppliers, contracts, and market.</p>
+<h3>How large a vendor list can it handle?</h3>
+<p>Records are compared with likely candidates that share a phone, email, postal code, or part of a name, but very large lists with many similar names still get slower. A few thousand vendors is a reasonable working range in a modern browser; for far larger masters, run it by company, plant, or category, or use your ERP or database tools for the first pass.</p>
+<h3>Can I put this tool on my own site or intranet?</h3>
+<p>Yes. Use the embed snippet below, which is generated from this page's current address. Keep the sensitive-column warning visible wherever you place it.</p>
+<label for="embed">Embed snippet</label>
+<textarea id="embed" readonly rows="3"></textarea>
+</section>
+
+<footer class="small">
+<p>Split-Spend Finder is an independent free tool. Dynamics 365 Business Central is a Microsoft product and Epicor Kinetic is an Epicor product; naming them describes where exports may come from and implies no affiliation or endorsement. Results are review leads, not accounting, tax, or legal advice.</p>
+</footer>
+</main>
+
+<script src="core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var S = window.SplitSpend, lastGroups = [];
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = S.escapeHtml;
+  function money(n) { return n.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
+
+  var SAMPLE = [
+    "Vendor ID,Vendor Name,Total Spend,Phone,Email,City,ZIP,Tax ID",
+    'V100,"Northstar Fasteners, Inc.",184000,(555) 014-2200,orders@northstar-example.com,Rockford,61101,REMOVED',
+    "V214,Northstar Fasteners LLC,96000,555-014-2200,sales@northstar-example.com,Rockford,61101,REMOVED",
+    "V318,Northstar Fastners,41000,,,Rockford,61101,REMOVED",
+    "V102,Blue River Steel Corp,260000,555-014-7788,buy@blueriver-example.com,Beloit,53511,REMOVED",
+    "V401,Blue River Steel,72000,5550147788,,Beloit,53511,REMOVED",
+    "V110,Johnson Electric,53000,555-014-1000,,Madison,53703,REMOVED",
+    "V111,Johnson Plumbing,19000,555-014-2000,,Madison,53703,REMOVED",
+    "V120,Acme Packaging,88000,555-014-3000,hello@acmepack-example.com,Janesville,53546,REMOVED"
+  ].join("\n");
+
+  function render(res) {
+    var status = $("status"), out = $("results");
+    lastGroups = res.groups || [];
+    $("export").disabled = !lastGroups.length;
+    if (res.error) { status.innerHTML = "<p><strong>" + esc(res.error) + "</strong></p>"; out.innerHTML = ""; return; }
+    var notes = [];
+    if (res.dropped && res.dropped.length)
+      notes.push("Dropped sensitive column(s) without using them: " + res.dropped.map(esc).join(", ") + ".");
+    if (!res.hasSpend) notes.push("No spend column was detected, so totals are zero and ranking is by group size only.");
+    status.innerHTML = "<p>Checked " + res.vendors.length + " vendor record(s). Found " + lastGroups.length +
+      " likely split group(s) for human review.</p>" +
+      (notes.length ? "<p><strong>" + notes.join(" ") + "</strong></p>" : "");
+    if (!lastGroups.length) { out.innerHTML = "<p>No likely duplicate groups met the matching rules. That is a good sign, not proof the master is clean.</p>"; return; }
+    out.innerHTML = lastGroups.map(function (g) {
+      var rows = g.members.map(function (v) {
+        return "<tr><td>" + esc(v.id) + "</td><td>" + esc(v.name) + "</td><td class='num'>" + esc(money(v.spend)) +
+          "</td><td>" + esc(v.city) + "</td><td>" + esc(v.zip) + "</td></tr>";
+      }).join("");
+      return "<div class='group'><h3>#" + g.rank + " — combined " + esc(money(g.combinedSpend)) +
+        " across " + g.members.length + " records</h3>" +
+        "<p>Largest single record: <strong>" + esc(money(g.largestSingle)) + "</strong>. Spend outside that record: <strong>" +
+        esc(money(g.hiddenSpend)) + "</strong>.</p>" +
+        "<p class='small'>Why grouped: " + g.reasons.map(esc).join("; ") + ".</p>" +
+        "<table><thead><tr><th scope='col'>ID</th><th scope='col'>Vendor name</th><th scope='col'>Spend</th>" +
+        "<th scope='col'>City</th><th scope='col'>Postal code</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
+    }).join("");
+  }
+
+  $("run").addEventListener("click", function () { render(S.analyze($("csv").value)); });
+  $("sample").addEventListener("click", function () { $("csv").value = SAMPLE; render(S.analyze(SAMPLE)); });
+  $("clear").addEventListener("click", function () {
+    $("csv").value = ""; $("file").value = ""; $("status").innerHTML = ""; $("results").innerHTML = "";
+    lastGroups = []; $("export").disabled = true;
+  });
+  $("file").addEventListener("change", function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () { $("csv").value = String(r.result || ""); render(S.analyze($("csv").value)); };
+    r.readAsText(f);
+  });
+  $("export").addEventListener("click", function () {
+    var blob = new Blob([S.resultsToCsv(lastGroups)], { type: "text/csv" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "split-spend-review.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  $("embed").value = '<iframe src="' + location.href.split("#")[0] +
+    '" title="Split-Spend Finder" width="100%" height="900" loading="lazy" style="border:0"></iframe>';
+})();
+</script>
+</body>
+</html>
