@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Split-Spend Finder — free duplicate vendor and hidden-spend check</title>
 <meta name="description" content="Free, ungated, browser-only tool that finds likely duplicate vendor records in a CSV export and ranks them by combined spend, so buyers can see negotiation leverage hidden by split records.">
-<!-- CONFIG (fill in only after verifying the live URLs at deployment):
-     newsletter link: TODO-VERIFIED-URL
-     Cost-Down Audit link: TODO-VERIFIED-URL
-     No link is rendered until those addresses are checked live. -->
+<!-- Cost-Down Audit link is the relative site root (../), verified live
+     2026-12-11 with Core/Full/Full+/Watch prices matching the note below. -->
 <style>
 :root{color-scheme:light dark}
 *{box-sizing:border-box}
@@ -32,7 +30,7 @@ code{font-family:ui-monospace,Consolas,monospace}
 <body>
 <main>
 <h1>Split-Spend Finder</h1>
-<p class="updated">Last updated: December 10, 2026. Free, no sign-up, no email gate.</p>
+<p class="updated">Last updated: December 11, 2026. Free, no sign-up, no email gate.</p>
 <p class="lede">Find likely duplicate vendor records in your ERP export — ranked by the combined spend they hide, not by how messy the names look.</p>
 
 <p>Most duplicate-vendor cleanups start from the wrong end. They hand you a long list of similar names and leave you to guess which ones matter. In a purchasing department, the record pair that matters is rarely the ugliest typo; it is the supplier you actually buy from every week, split across two or three vendor numbers, so no single record shows what the relationship is really worth. When spend is split that way, a buyer walks into a pricing conversation quoting the smaller number, rebate and volume tiers are calculated against fragments, and a supplier who looks like a minor source on paper may in fact be one of your larger ones. The data to see this already sits in your system. It just needs to be grouped and added up in the right order.</p>
@@ -160,6 +158,16 @@ Delete tax ID, Social Security, bank, routing, IBAN, and account-number columns 
         "<table><thead><tr><th scope='col'>ID</th><th scope='col'>Vendor name</th><th scope='col'>Spend</th>" +
         "<th scope='col'>City</th><th scope='col'>Postal code</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
     }).join("");
+    var totalHidden = lastGroups.reduce(function (s, g) { return s + g.hiddenSpend; }, 0);
+    if (res.hasSpend && totalHidden > 0) {
+      out.innerHTML += "<div class='group'><h3>Next step, if you want the broader look</h3>" +
+        "<p>This result shows <strong>" + esc(money(totalHidden)) + "</strong> of spend sitting outside the " +
+        "largest record in these groups. That is a reason to review, not proof of savings. " +
+        "The Buyer's Edge Cost-Down Audit reviews where spend is fragmented across suppliers, categories, and terms, " +
+        "for a fixed fee: <strong>Core $495, Full $795, Full+ $995</strong>, with optional Watch at <strong>$149/month</strong> after an audit. " +
+        "No savings amount is promised.</p>" +
+        "<p><a href='../'>See the Cost-Down Audit tiers and what each covers</a></p></div>";
+    }
   }
 
   $("run").addEventListener("click", function () { render(S.analyze($("csv").value)); });
