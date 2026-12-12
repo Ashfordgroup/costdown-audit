@@ -34,7 +34,7 @@
               "Minutes 5–20: mark each remaining line production-critical, stock, or unclear.",
               "Minutes 20–30: ask each supplier for a new confirmed date in writing, or escalate the line."],
       sizeNotes: {
-        small: "Small-shop read: responsiveness matters most. A short list the owner or sole buyer can clear beats a perfect report nobody chases.",
+        small: "Small-business read: responsiveness matters most. A short list the owner or sole buyer can clear beats a perfect report nobody chases.",
         medium: "Medium-company read: split the list by buyer, site, and category so ownership is visible instead of shared by everyone."
       }
     },
@@ -51,7 +51,7 @@
               "Minutes 10–20: sort by total difference and discard freight, tax, and unit-conversion noise.",
               "Minutes 20–30: take the top five to the PO and invoice before contacting anyone."],
       sizeNotes: {
-        small: "Small-shop read: five documented lines are enough for a direct supplier conversation; do not build a new approval system first.",
+        small: "Small-business read: five documented lines are enough for a direct supplier conversation; do not build a new approval system first.",
         medium: "Medium-company read: group repeat differences by buyer, site, and category to see whether this is one supplier or a control gap."
       }
     },
@@ -68,7 +68,7 @@
               "Minutes 10–20: list parts with more than one active supplier and check units of measure.",
               "Minutes 20–30: pick the largest combined-spend part and write down volume, lead time, and qualification limits."],
       sizeNotes: {
-        small: "Small-shop read: keep a responsive backup where downtime would hurt; consolidation is not automatically the right answer.",
+        small: "Small-business read: keep a responsive backup where downtime would hurt; consolidation is not automatically the right answer.",
         medium: "Medium-company read: check sites and buyers separately before combining them, so a local service need is not erased by a company total."
       }
     },
@@ -85,7 +85,7 @@
               "Minutes 10–20: separate planned releases from emergency and forgotten-item orders.",
               "Minutes 20–30: choose one supplier and set a simple order day or minimum-basket rule to test."],
       sizeNotes: {
-        small: "Small-shop read: one order day and a visible needs list are usually enough; cash tied up in over-ordering can cost more than the freight.",
+        small: "Small-business read: one order day and a visible needs list are usually enough; cash tied up in over-ordering can cost more than the freight.",
         medium: "Medium-company read: compare sites and buyers, then check whether ERP reorder settings are creating the small orders."
       }
     },
@@ -102,7 +102,7 @@
               "Minutes 10–20: compare those terms with discounts shown in payment history.",
               "Minutes 20–30: agree with whoever pays invoices which terms are worth taking and which are not."],
       sizeNotes: {
-        small: "Small-shop read: cash comes first. An early-payment discount is only useful if taking it does not strain payroll or materials.",
+        small: "Small-business read: cash comes first. An early-payment discount is only useful if taking it does not strain payroll or materials.",
         medium: "Medium-company read: this is a purchasing-and-finance control, so name who owns terms, approval timing, and the payment run."
       }
     },
@@ -119,7 +119,7 @@
               "Minutes 10–20: remove spares and long-lead parts kept deliberately, and mark why.",
               "Minutes 20–30: decide the top items by value: keep, return, sell, use elsewhere, or scrap."],
       sizeNotes: {
-        small: "Small-shop read: start with cash value and shelf space, but protect the odd spare that keeps a key machine running.",
+        small: "Small-business read: start with cash value and shelf space, but protect the odd spare that keeps a key machine running.",
         medium: "Medium-company read: check other sites before disposing of anything; one plant's dead stock may be another plant's shortage."
       }
     },
@@ -136,7 +136,7 @@
               "Minutes 10–20: add the last comparison-quote date and any qualification or tooling limit.",
               "Minutes 20–30: choose one part family for a comparison quote; a quote is evidence, not a decision to switch."],
       sizeNotes: {
-        small: "Small-shop read: protect responsiveness and know-how. The goal is a current comparison, not churning a supplier who rescues the shop.",
+        small: "Small-business read: protect responsiveness and know-how. The goal is a current comparison, not churning a supplier who rescues the business.",
         medium: "Medium-company read: use category and site volume together, then record qualification, capacity, and supplier-development limits."
       }
     }
