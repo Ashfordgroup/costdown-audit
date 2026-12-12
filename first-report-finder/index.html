@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Report Finder — which ERP purchasing report should you run first?</title>
+<meta name="description" content="A free, browser-only finder for small and medium manufacturers: pick the purchasing symptoms you recognise and get one Business Central, Kinetic, or equivalent ERP report to run first.">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55;max-width:820px;margin:0 auto;padding:24px;color:#17202a;background:#fff}
+h1{line-height:1.15} fieldset{border:1px solid #cbd5e1;border-radius:12px;margin:18px 0;padding:16px}
+legend{font-weight:700;padding:0 6px} label{display:block;margin:9px 0} button{font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:10px;background:#14532d;color:#fff;cursor:pointer}
+.card{border:2px solid #14532d;border-radius:14px;padding:18px;margin:20px 0}.muted{color:#52606d}.error{color:#991b1b;font-weight:700}
+@media(prefers-color-scheme:dark){body{background:#111827;color:#f3f4f6}.muted{color:#cbd5e1}fieldset{border-color:#475569}}
+</style>
+</head>
+<body>
+<main>
+<p class="muted">The Buyer's Edge · Updated December 11, 2026</p>
+<h1>Which ERP purchasing report should you run first?</h1>
+<p>Most purchasing checklists hand a busy buyer ten leaks and no starting point. This finder does the opposite. Choose whether you are a small or medium manufacturer, choose the system you already run, and tick only the symptoms you actually recognise. It returns one report to run first, what to look for in it, and a thirty-minute sequence for the first pass. A runner-up is shown so the choice is not a black box.</p>
+<p>Company size changes the order, not the facts. In a small manufacturer, where the owner or one buyer wears many hats, cash and supplier responsiveness usually deserve the first look: discounts already agreed, stock that has not moved, repeated freight, and orders past due. In a medium manufacturer, with a purchasing team, an ERP, several categories, and possibly more than one site, controls and combined volume move up the list: price paid against price agreed, split spend, and categories held by one supplier. Size never invents a problem. It only reorders reports that your selected symptoms already raised.</p>
+<p>There is deliberately no company score and no savings estimate. A quiz cannot know what your invoices, stock, or purchase orders contain, and a percentage invented before anyone opens the ERP would be decoration, not evidence. The report is the evidence. Run it, write down what you found, and let your own numbers decide whether the next step is a supplier conversation, a process fix, or nothing at all.</p>
+
+<fieldset><legend>1. Your company</legend>
+<label><input type="radio" name="size" value="small"> Small manufacturer — owner-led, or one buyer wearing many hats</label>
+<label><input type="radio" name="size" value="medium"> Medium manufacturer — purchasing team, an ERP, multiple categories or sites</label>
+</fieldset>
+<fieldset><legend>2. Your system</legend>
+<label><input type="radio" name="erp" value="business-central"> Microsoft Dynamics 365 Business Central</label>
+<label><input type="radio" name="erp" value="kinetic"> Epicor Kinetic</label>
+<label><input type="radio" name="erp" value="other"> Another ERP, or spreadsheets</label>
+</fieldset>
+<fieldset><legend>3. Symptoms you recognise</legend><div id="symptoms"></div></fieldset>
+<button id="go" type="button">Find my first report</button>
+<p id="error" class="error" aria-live="polite"></p>
+<section id="result" aria-live="polite"></section>
+
+<h2>How to use the answer</h2>
+<p>Run one report, not seven. Keep the first pass to thirty minutes and one category, supplier group, or date range where the instructions say so. Remove obvious noise before judging anyone: freight and tax in a price comparison, different units of measure, deliberate spare parts, planned releases, and orders already received but not closed. Then record three things — what the report showed, what you changed, and the date. That short record is what turns a report into purchasing evidence instead of another screen someone opened once.</p>
+<p>If the first report finds nothing worth acting on, that is a useful result. Move to the runner-up next week rather than forcing a saving out of clean data. If it finds more than one person can clear, narrow the list by production risk or total value, not by the loudest percentage. Small businesses should protect responsiveness and cash. Medium companies should name an owner by buyer, site, or category so a shared report does not become nobody's job.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Does this upload my company data?</h3>
+<p>No. You enter no company data at all. The choices stay in this page, there is no sign-up, and the logic runs in your browser.</p>
+<h3>Why are Business Central and Kinetic named?</h3>
+<p>They are the two systems covered by the Buyer's Edge ERP Report Map. Business Central report names follow Microsoft's documented Power BI Purchases reports and report 714. Kinetic names vary by version and customisation, so the finder describes the view to open rather than pretending every installation labels it identically. The other-system choice gives the equivalent data to pull.</p>
+<h3>Is this advice for my company?</h3>
+<p>No. It is general information that orders common checks from symptoms you select. Your contracts, qualification rules, cash position, and production risks decide what to do with a finding. No savings amount is promised.</p>
+<h3>What free tools sit behind it?</h3>
+<p>The <a href="http://costdown.getshopbuyer.com/subscriber-starter-pack/">Buyer's Edge subscriber starter pack</a> contains the Split-Spend Finder, Price-Increase Check, and ERP Report Map. It is a public link, not an exclusive or subscriber-only gate.</p>
+
+<p class="muted">Not affiliated with Microsoft or Epicor. Product names belong to their owners and are used only to identify the systems a buyer may already run.</p>
+</main>
+<script src="core.js"></script>
+<script>
+(function(){
+  "use strict";
+  var box=document.getElementById("symptoms");
+  FirstReport.SYMPTOMS.forEach(function(s){
+    var label=document.createElement("label"), input=document.createElement("input");
+    input.type="checkbox"; input.name="symptom"; input.value=s.id;
+    label.appendChild(input); label.appendChild(document.createTextNode(" "+s.label)); box.appendChild(label);
+  });
+  function picked(name){var n=document.querySelector('input[name="'+name+'"]:checked');return n?n.value:"";}
+  function add(parent,tag,text){var n=document.createElement(tag);n.textContent=text;parent.appendChild(n);return n;}
+  function card(parent,heading,r){
+    var c=document.createElement("article");c.className="card";parent.appendChild(c);
+    add(c,"h2",heading+": "+r.title); add(c,"p",r.why);
+    add(c,"h3","Run this"); add(c,"p",r.report);
+    add(c,"h3","Look for"); add(c,"p",r.lookFor);
+    add(c,"h3","Your first 30 minutes");
+    var ol=document.createElement("ol");c.appendChild(ol);
+    r.steps.forEach(function(s){add(ol,"li",s);});
+    add(c,"p",r.sizeNote);
+    add(c,"p","Raised by: "+r.matchedSymptoms.join("; ")+".");
+  }
+  document.getElementById("go").addEventListener("click",function(){
+    var symptoms=[].slice.call(document.querySelectorAll('input[name="symptom"]:checked')).map(function(n){return n.value;});
+    var r=FirstReport.recommend({size:picked("size"),erp:picked("erp"),symptoms:symptoms});
+    var out=document.getElementById("result"), err=document.getElementById("error");
+    out.textContent=""; err.textContent=r.error||"";
+    if(r.error) return;
+    card(out,"Run first",r.first);
+    if(r.runnerUp) card(out,"Runner-up",r.runnerUp);
+    add(out,"p","No score and no savings estimate: the report you run supplies the number, if there is one.");
+  });
+})();
+</script>
+</body>
+</html>
