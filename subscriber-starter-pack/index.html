@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Buyer’s Edge Subscriber Starter Pack</title><style>:root{color-scheme:light dark}*{box-sizing:border-box}body{font-family:system-ui,sans-serif;line-height:1.6;margin:auto;max-width:54rem;padding:1.25rem}.card{border:1px solid #8886;border-radius:.5rem;padding:1rem;margin:1rem 0}.small{font-size:.9rem;opacity:.85}h1{line-height:1.15}</style></head><body><main><h1>The Buyer’s Edge Subscriber Starter Pack</h1>
+<p>Special subscriber content, delivered in the welcome email: three working tools and guides in one place. Honest note: these are public links if shared, not access-controlled or subscriber-only.</p>
+<div class="card"><h2>1. Split-Spend Finder</h2><p>Find likely duplicate vendor records and the combined spend they hide. Browser-only; your CSV is not uploaded.</p><p><a href="../split-spend-finder/">Run the Split-Spend Finder</a></p></div>
+<div class="card"><h2>2. Price-Increase Check</h2><p>New: separate the increase supported by entered material, labor, energy, and freight numbers from the annual dollar gap still needing evidence. Small-business and medium-business applications included.</p><p><a href="../price-increase-check/">Run the Price-Increase Check</a></p></div>
+<div class="card"><h2>3. The ERP Report Map for Cost-Down</h2><p>Seven purchasing leaks matched to reports in Business Central and equivalent Epicor Kinetic views. Included in full below.</p></div>
+<p class="small">The Cost-Down Playbook for Small and Medium Manufacturers is still being published chapter by chapter; this pack does not pretend the finished flagship already exists. No savings are promised.</p><hr>
+<h1>The ERP Report Map for Cost-Down</h1>
+<p>A report map is a one-page guide that matches each common purchasing cost leak to the exact report that finds it in the ERP system a business already runs. This map covers Microsoft Dynamics 365 Business Central and Epicor Kinetic. No new software is needed, and every number below is one you pull from your own system.</p>
+<p>How to use it: run one report per week. For each one, write down what you found, what you changed, and the date. Seven reports, seven weeks, one pass through your purchasing costs.</p>
+<h2>1. Price paid vs. price agreed</h2>
+<ul>
+<li>The leak: invoices paid at a price higher than the purchase order price, one small difference at a time.</li>
+<li>Business Central: Purchases by Vendor and Purchases by Item (Power BI Purchases app), compared against your open purchase orders.</li>
+<li>Epicor Kinetic: open purchase order lines compared against AP invoice lines for the same part and supplier (report names vary by version and customisation).</li>
+<li>Look for: any part where the invoiced unit price differs from the PO unit price. Investigate the largest total differences first, not the largest percentages.</li>
+</ul>
+<h2>2. What you bought, from whom, in one view</h2>
+<ul>
+<li>The leak: the same part bought from three suppliers at three prices because nobody saw the whole picture.</li>
+<li>Business Central: Purchases Decomposition (Power BI report) — total purchase amount broken down by item category, vendor, and period.</li>
+<li>Epicor Kinetic: purchase history by part and supplier over the same period.</li>
+<li>Look for: one part with more than one active supplier and a price spread between them. That spread is a conversation, not an accusation — volumes and lead times may explain it.</li>
+</ul>
+<h2>3. Stock that has not moved</h2>
+<ul>
+<li>The leak: cash sitting on a shelf in the form of parts bought &quot;to be safe&quot; that have not moved in a year.</li>
+<li>Business Central: Inventory Vendor Purchases (report 714) for what came in, read alongside item inventory and last-movement dates.</li>
+<li>Epicor Kinetic: inventory movement / slow-moving stock reporting by part and last transaction date.</li>
+<li>Look for: items with quantity on hand and no movement in 12 months. List them, value them at cost, and decide item by item: keep, return, sell, or scrap.</li>
+</ul>
+<h2>4. Orders still open past their date</h2>
+<ul>
+<li>The leak: purchase orders that were due weeks ago and never chased, while the business pays premium freight on emergency replacements.</li>
+<li>Business Central: open purchase orders sorted by expected receipt date, oldest first.</li>
+<li>Epicor Kinetic: open PO / supplier delivery performance views sorted the same way.</li>
+<li>Look for: every line past its expected date. Each one gets a new confirmed date from the supplier, in writing, or it gets escalated.</li>
+</ul>
+<h2>5. Freight paid twice for the same need</h2>
+<ul>
+<li>The leak: two small emergency orders to the same supplier in the same week, each carrying its own freight charge, where one planned order would have carried one.</li>
+<li>Business Central: Purchases by Vendor filtered to a short period, read by order count as well as amount.</li>
+<li>Epicor Kinetic: purchase history by supplier and week, same read.</li>
+<li>Look for: suppliers with many small orders and repeated freight or item charges. Count the charges before you judge the prices.</li>
+</ul>
+<h2>6. Discounts agreed but never taken</h2>
+<ul>
+<li>The leak: early-payment or volume discounts set up with a supplier and then missed because invoices were paid on the default schedule.</li>
+<li>Business Central: Inventory Vendor Purchases shows the discount amount by vendor and item; compare it with the terms on the vendor card.</li>
+<li>Epicor Kinetic: vendor terms against AP payment history for the same supplier.</li>
+<li>Look for: any supplier whose terms promise a discount the payment history does not show. That is a process fix, not a negotiation.</li>
+</ul>
+<h2>7. One supplier holding a whole category</h2>
+<ul>
+<li>The leak: a full category of parts sourced from a single supplier with no recent comparison, so there is no evidence the current price is still a fair one.</li>
+<li>Business Central: Purchases Decomposition filtered to one item category, vendors ranked by amount.</li>
+<li>Epicor Kinetic: purchase history filtered the same way.</li>
+<li>Look for: categories where one supplier holds effectively all of the spend and the last competing quote is more than a year old. The action is a comparison quote, not a switch.</li>
+</ul>
+<hr>
+<p>This map is general information for buyers, not advice for a specific company, and it promises no savings figure: what a report finds in your system is your number, not ours. Report names in Kinetic vary by version and customisation; in Business Central, the Power BI Purchases app reports named above are documented by Microsoft Learn.</p>
+<p>From The Buyer&#x27;s Edge — advanced procurement, in plain English. The paid step, for small and medium businesses that want this run for them on their own ERP data, is the Buyer&#x27;s Edge Cost-Down Audit.</p></main></body></html>

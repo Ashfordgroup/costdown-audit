@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price-Increase Check — free buyer calculator</title><meta name="description" content="Free browser-only calculator that separates a supplier price increase supported by your cost-driver numbers from the part that still needs evidence.">
+<style>:root{color-scheme:light dark}*{box-sizing:border-box}body{font-family:system-ui,sans-serif;line-height:1.55;margin:auto;max-width:54rem;padding:1.25rem}label{display:block;margin:.7rem 0}input{font:inherit;width:100%;padding:.5rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem}.panel{border:1px solid #8886;border-radius:.5rem;padding:1rem;margin:1rem 0}button{font:inherit;padding:.55rem 1rem;cursor:pointer}table{border-collapse:collapse;width:100%}th,td{border:1px solid #8886;padding:.4rem}.small{font-size:.9rem;opacity:.85}</style></head>
+<body><main><h1>Price-Increase Check</h1><p class="small">Free. No sign-up. Your numbers stay in this browser tab; nothing is uploaded.</p>
+<p>A supplier asks for 8%. That does not mean every cost behind the part rose 8%. Enter the cost drivers you can support — for example material, labor, energy, or freight — each driver’s share of the price, and how much that driver changed. The tool shows the increase those numbers support, the requested increase, and the annual dollar gap still needing evidence.</p>
+<p><strong>This is arithmetic, not proof.</strong> Shares and changes are only as good as the evidence behind them. Do not present the result as a supplier’s actual cost unless the supplier or a reliable source supplied those inputs.</p>
+<section class="panel"><h2>Run the check</h2><div class="grid">
+<label>Current unit price <input id="price" type="number" min="0" step="any" value="100"></label>
+<label>Requested increase (%) <input id="requested" type="number" step="any" value="8"></label>
+<label>Annual volume (units) <input id="volume" type="number" min="0" step="any" value="1000"></label></div>
+<h3>Cost drivers</h3><p class="small">Leave a row at 0% share if it does not apply. Any share you do not enter is treated as unchanged, so say that out loud in the conversation.</p>
+<div id="drivers"></div><button id="run" type="button">Calculate</button> <button id="sample" type="button">Restore fictional sample</button>
+<div id="out" aria-live="polite"></div></section>
+<h2>Use it at your size</h2>
+<p><strong>Small business:</strong> one buyer can run this before replying to a price letter. Ask which costs changed, by how much, and what share of the price each one is. Put the answer in writing.</p>
+<p><strong>Medium business:</strong> use the same fields by category in your ERP or supplier file. Keep the evidence, effective date, approver, and agreed price together so the next buyer does not start over.</p>
+<h2>Questions that do the work</h2><ol><li>Which cost drivers changed, and what evidence shows each change?</li><li>What share of this part’s price is each driver?</li><li>What fell, improved, or was offset by productivity?</li><li>Will the price move down if the driver moves down? What trigger and date will we use?</li><li>What volume, term, or specification change would change the answer?</li></ol>
+<p class="small">General information, not advice for a specific contract. No savings are promised. From The Buyer’s Edge. If your own spend needs a broader review, see the <a href="../">Cost-Down Audit</a>.</p>
+</main><script src="core.js"></script><script>
+const names=["Material","Labor","Energy","Freight","Other supported driver"];
+const sample=[[45,10],[25,4],[5,0],[5,6],[0,0]];
+const box=document.getElementById('drivers');
+box.innerHTML=names.map((n,i)=>`<div class="grid"><label>${n} share of price (%) <input id="s${i}" type="number" min="0" max="100" step="any"></label><label>${n} change (%) <input id="c${i}" type="number" step="any"></label></div>`).join('');
+function restore(){sample.forEach((v,i)=>{document.getElementById('s'+i).value=v[0];document.getElementById('c'+i).value=v[1]});price.value=100;requested.value=8;volume.value=1000;out.innerHTML='<p class="small">Fictional sample loaded. It is not market data.</p>'}
+const money=n=>n.toLocaleString(undefined,{style:'currency',currency:'USD'});
+const pct=n=>n.toFixed(2)+'%';
+document.getElementById('sample').onclick=restore;
+document.getElementById('run').onclick=()=>{try{
+ const r=PriceIncreaseCheck.calculate({price:price.value,requestedPct:requested.value,volume:volume.value,drivers:names.map((name,i)=>({name,share:document.getElementById('s'+i).value,change:document.getElementById('c'+i).value}))});
+ out.innerHTML=`<h3>Result</h3><table><tr><th>Measure</th><th>Result</th></tr>
+ <tr><td>Increase supported by entered drivers</td><td>${pct(r.supportedPct)} (${money(r.supportedPrice)} per unit)</td></tr>
+ <tr><td>Requested increase</td><td>${pct(r.requestedPct)} (${money(r.requestedPrice)} per unit)</td></tr>
+ <tr><td>Gap still needing evidence</td><td>${pct(r.gapPct)}</td></tr>
+ <tr><td>Annual requested increase</td><td>${money(r.annualRequestedIncrease)}</td></tr>
+ <tr><td>Annual supported increase</td><td>${money(r.annualSupportedIncrease)}</td></tr>
+ <tr><td>Annual gap</td><td><strong>${money(r.annualGap)}</strong></td></tr>
+ <tr><td>Share treated as unchanged</td><td>${pct(r.unchangedShare)}</td></tr></table>
+ <p>Next step: ask for evidence for the gap, or negotiate from the supported number. The gap is a reason to ask, not proof the supplier is wrong.</p>`;
+}catch(e){out.innerHTML='<p role="alert"><strong>'+e.message+'</strong></p>'}};
+restore();
+</script></body></html>
