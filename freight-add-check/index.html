@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prepaid-and-Add Freight Check | The Buyer's Edge</title>
+<meta name="description" content="Compare the freight a supplier added to your invoice with the carrier cost and any handling fee you agreed to. Free, runs in your browser, no sign-up.">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: #1c2420; background: #f6f3ec; line-height: 1.55; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  .kicker { font-family: Helvetica, Arial, sans-serif; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #7a5c1e; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 8px 0 12px; }
+  h2 { font-size: 21px; margin: 34px 0 8px; }
+  p { margin: 10px 0; }
+  .card { background: #fff; border: 1px solid #ddd4c2; border-radius: 10px; padding: 22px; margin-top: 22px; }
+  label { display: block; font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; margin: 16px 0 4px; }
+  label:first-child { margin-top: 0; }
+  .hint { font-size: 14px; color: #5a625d; margin: 2px 0 6px; }
+  input { width: 100%; font-size: 17px; padding: 10px 12px; border: 1px solid #b9ae97; border-radius: 6px; background: #fffdf8; }
+  button { margin-top: 20px; font-family: Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700;
+           padding: 12px 20px; border: 0; border-radius: 6px; background: #23473a; color: #fff; cursor: pointer; }
+  button.secondary { background: #e7dfcd; color: #1c2420; margin-left: 8px; }
+  #errors { color: #8a1f1f; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  td { padding: 8px 4px; border-bottom: 1px solid #e6dfd0; vertical-align: top; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+  .note { background: #efe9da; border-left: 4px solid #7a5c1e; padding: 12px 16px; margin-top: 18px; }
+  footer { margin-top: 40px; font-size: 14px; color: #5a625d; }
+  a { color: #23473a; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">The Buyer's Edge &middot; Weekly free tool &middot; December 15, 2026</div>
+  <h1>Prepaid-and-Add Freight Check</h1>
+  <p>On a prepaid-and-add shipment the supplier pays the carrier, then puts freight on your
+  invoice. This check compares that invoice line with the carrier cost and any handling fee
+  you actually agreed to, so you can see whether there's an amount left unexplained.</p>
+  <p>It runs in your browser. No sign-up, no uploads, no analytics, and nothing you type is
+  sent anywhere. The link is public if you share it.</p>
+
+  <div class="card">
+    <label for="charged">Freight charged per shipment ($)</label>
+    <p class="hint">The freight line on the supplier's invoice.</p>
+    <input id="charged" type="number" min="0" step="0.01" inputmode="decimal">
+
+    <label for="carrier">Carrier cost, or a comparable quoted cost, per shipment ($)</label>
+    <p class="hint">From the carrier invoice if you have it, or your own quote for the same lane,
+    weight, freight class, and service. A quote for a different shipment proves very little.</p>
+    <input id="carrier" type="number" min="0" step="0.01" inputmode="decimal">
+
+    <label for="handling">Handling fee you agreed to, per shipment ($)</label>
+    <p class="hint">Leave at 0 if handling was never agreed. Don't invent one to make the numbers fit.</p>
+    <input id="handling" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+
+    <label for="shipments">Shipments per year</label>
+    <input id="shipments" type="number" min="1" step="1" inputmode="numeric">
+
+    <label for="goods">Goods value per shipment ($, optional)</label>
+    <p class="hint">Only used to show freight as a share of what was in the boxes.</p>
+    <input id="goods" type="number" min="0" step="0.01" inputmode="decimal">
+
+    <button id="run" type="button">Run the check</button>
+    <button id="sample" class="secondary" type="button">Load the fictional sample</button>
+    <div id="errors" role="alert"></div>
+    <div id="results" aria-live="polite"></div>
+  </div>
+
+  <h2>How the arithmetic works</h2>
+  <p>Expected freight is the carrier cost plus the handling fee you agreed to. The unexplained
+  amount is what you were charged minus that expected figure. Markup over carrier cost is the
+  charge minus the carrier cost alone, before handling gets any credit, so the two numbers
+  differ whenever a handling fee is in play.</p>
+  <p>The fictional sample charges $285 a shipment against a $220 carrier cost and a $15 agreed
+  handling fee, 48 times a year, on $4,750 of goods. That leaves $50 a shipment unexplained,
+  $2,400 over the year. The company, the lane, and every number in the sample are made up.</p>
+
+  <div class="note">
+    <p><strong>Read a gap carefully.</strong> An unexplained amount is a reason to ask for the
+    carrier invoice or a written quote. It isn't proof anyone did anything wrong. Liftgate and
+    other accessorials, a carrier minimum charge, a fuel surcharge your quote left out, a
+    reweigh, or handling buried in terms you signed can explain some or all of it. Your purchase
+    order and contract wording control what was actually agreed, so check those first.</p>
+  </div>
+
+  <h2>Small business, one buyer</h2>
+  <p>Pick the supplier who ships to you most often and run one recent invoice through this.
+  If the annual figure is small, you've spent ten minutes and you can stop. If it isn't, ask
+  for the carrier invoice on that one shipment and put a not-to-exceed freight figure on the
+  next purchase order. You don't need a freight audit firm for twelve shipments a year.</p>
+
+  <h2>Medium business, purchasing team and an ERP</h2>
+  <p>Run it by supplier and lane, then sort by the annual unexplained amount. The pattern
+  matters more than any single invoice: the same round number on every shipment, freight that
+  never moves when weight drops, or one site paying far more than another for a similar lane.
+  Put the agreed freight basis in the supplier record so receiving and accounts payable are
+  checking against something written down.</p>
+
+  <h2>Sources</h2>
+  <p>California Department of General Services, State Contracting Manual, section 11-2:
+  <a href="https://www.dgs.ca.gov/PD/Resources/SCM/TOC/11/11-2">dgs.ca.gov/PD/Resources/SCM/TOC/11/11-2</a>.
+  NIGP Dictionary of Terms, freight entries:
+  <a href="https://www.nigp.org/dictionary-of-terms?letter=f&amp;page=9">nigp.org/dictionary-of-terms</a>.
+  Both describe common usage. Neither one rewrites your contract.</p>
+
+  <footer>The Buyer's Edge, procurement for small and medium businesses. This tool does
+  arithmetic on numbers you enter. It doesn't promise savings and it isn't legal advice.</footer>
+</main>
+
+<script type="module">
+import { calculateFreight } from "./core.js";
+
+const $ = (id) => document.getElementById(id);
+const money = (n) => (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pct = (n) => n.toFixed(1) + "%";
+const num = (id) => ($(id).value.trim() === "" ? 0 : Number($(id).value));
+
+function row(label, value) {
+  return `<tr><td>${label}</td><td class="num">${value}</td></tr>`;
+}
+
+$("sample").addEventListener("click", () => {
+  $("charged").value = 285; $("carrier").value = 220; $("handling").value = 15;
+  $("shipments").value = 48; $("goods").value = 4750;
+  $("run").click();
+});
+
+$("run").addEventListener("click", () => {
+  const result = calculateFreight({
+    charged: num("charged"),
+    carrierCost: num("carrier"),
+    handlingFee: num("handling"),
+    shipmentsPerYear: num("shipments"),
+    goodsValue: num("goods"),
+  });
+  $("errors").innerHTML = result.ok ? "" : "<ul>" + result.errors.map((e) => `<li>${e}</li>`).join("") + "</ul>";
+  if (!result.ok) { $("results").innerHTML = ""; return; }
+
+  let rows =
+    row("Expected per shipment (carrier + agreed handling)", money(result.expectedPerShipment)) +
+    row("Unexplained per shipment", money(result.unexplainedPerShipment)) +
+    row("Markup over carrier cost", `${money(result.markupOverCarrier)} (${pct(result.markupPctOverCarrier)})`) +
+    row("Unexplained, as a share of carrier cost", pct(result.unexplainedPctOfCarrier)) +
+    row("Unexplained over a year", money(result.annualUnexplained)) +
+    row("Freight charged over a year", money(result.annualCharged)) +
+    row("Expected over a year", money(result.annualExpected));
+  if (result.freightPctOfGoods !== null) {
+    rows += row("Freight charged, as a share of goods value", pct(result.freightPctOfGoods));
+    rows += row("Unexplained, as a share of goods value", pct(result.unexplainedPctOfGoods));
+  }
+  if (result.shipmentsToThousand !== null) {
+    rows += row("Shipments before the unexplained amount reaches $1,000", result.shipmentsToThousand);
+  }
+  $("results").innerHTML = `<table>${rows}</table><p>${result.reading}</p>`;
+});
+</script>
+</body>
+</html>
