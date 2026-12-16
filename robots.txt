@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://costdown.getshopbuyer.com/sitemap.xml
