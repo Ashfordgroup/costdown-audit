@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three-Way Match Check | The Buyer's Edge</title>
+<meta name="description" content="Check one invoice line against the purchase order and the receiving record: what is safe to pay, what to hold, and which gap caused the difference. Free, runs in your browser, no sign-up.">
+<style>:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;color:#1c2420;background:#f6f3ec;line-height:1.55}main{max-width:760px;margin:0 auto;padding:32px 20px 64px}.kicker{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7a5c1e}h1{font-size:34px;line-height:1.15;margin:8px 0 12px}h2{font-size:21px;margin:34px 0 8px}.card{background:#fff;border:1px solid #ddd4c2;border-radius:10px;padding:22px;margin-top:22px}label{display:block;font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:700;margin:16px 0 4px}.hint{font-size:14px;color:#5a625d;margin:2px 0 6px}input{width:100%;font-size:17px;padding:10px 12px;border:1px solid #b9ae97;border-radius:6px;background:#fffdf8}button{margin-top:20px;font-family:Helvetica,Arial,sans-serif;font-size:16px;font-weight:700;padding:12px 20px;border:0;border-radius:6px;background:#23473a;color:#fff;cursor:pointer}button.secondary{background:#e7dfcd;color:#1c2420;margin-left:8px}#errors{color:#8a1f1f}table{width:100%;border-collapse:collapse;margin-top:8px}td{padding:8px 4px;border-bottom:1px solid #e6dfd0}td.num{text-align:right;font-weight:700;white-space:nowrap}.note{background:#efe9da;border-left:4px solid #7a5c1e;padding:12px 16px;margin-top:18px}footer{margin-top:40px;font-size:14px;color:#5a625d}a{color:#23473a}</style></head>
+<body><main>
+<div class="kicker">The Buyer's Edge &middot; Weekly free tool &middot; December 29, 2026</div>
+<h1>Three-Way Match Check</h1>
+<p>One invoice line, three records. Enter the quantity and price from the purchase order, the quantity your receiving record shows accepted, and the quantity and price on the invoice. The check shows the amount that matches all three, the amount to hold, and which gap caused the difference.</p>
+<p>It runs in your browser. No sign-up, no uploads, no analytics, and nothing you type is sent anywhere. The link is public if you share it.</p>
+<div class="card">
+<label for="poQty">Purchase order quantity</label><input id="poQty" type="number" min="0" step="1">
+<label for="poPrice">Purchase order unit price ($)</label><input id="poPrice" type="number" min="0" step="0.01">
+<label for="receivedQty">Quantity received and accepted</label><p class="hint">Counted and accepted, not the quantity on the packing slip.</p><input id="receivedQty" type="number" min="0" step="1">
+<label for="invoiceQty">Invoice quantity</label><input id="invoiceQty" type="number" min="0" step="1">
+<label for="invoicePrice">Invoice unit price ($)</label><input id="invoicePrice" type="number" min="0" step="0.01">
+<label for="extra">Extra charges on the invoice ($, freight, fees, tax billed as one figure)</label><p class="hint">Leave at 0 if none. This check flags extra charges instead of adding them to the amount safe to pay.</p><input id="extra" type="number" min="0" step="0.01" value="0">
+<button id="run" type="button">Run the check</button><button id="sample" class="secondary" type="button">Load the fictional sample</button>
+<div id="errors" role="alert"></div><div id="results" aria-live="polite"></div></div>
+<h2>How the arithmetic works</h2>
+<p>Amount safe to pay for goods is quantity received and accepted times the purchase order unit price. Quantity billed beyond received is invoice quantity minus received quantity, valued at the invoice price. Price difference on units that arrived is invoice price minus order price, times the smaller of invoice quantity and received quantity. The amount to hold is the full invoice, extra charges included, minus the amount safe to pay for goods. The two goods gaps add back to the goods overbill: in the sample, $524 plus $322 equals $846.</p>
+<p>The fictional sample is an order for 500 parts at $12.40, a receiving record showing 460 accepted, and an invoice billing 500 at $13.10 plus $85 in freight the order did not list. That is $5,704 safe to pay for goods, $931 to hold, and 40 parts still short. The company and every number in the sample are made up.</p>
+<div class="note"><p><strong>Read the result against your paper.</strong> This check does arithmetic on one line from numbers you enter. It does not read your purchase order, your receiving record, or your invoice, and it does not settle tax treatment or freight terms. Those come from your order, your agreement, and your own records.</p></div>
+<h2>Small business, one buyer</h2>
+<p>Run this on any invoice above the amount where a mistake would hurt that month. Pay the amount that matches, hold the difference, and write the hold reason on the invoice copy. One line at a time is enough when one person orders, receives, and pays.</p>
+<h2>Medium business, purchasing team and an ERP</h2>
+<p>Use the same split in your ERP exception queue: quantity beyond received, price above order, extra charge with no order cover, and short delivery still open. Route each type to a different owner, count them by supplier each month, and fix the record that keeps producing the same exception instead of clearing it by hand each time.</p>
+<h2>Sources</h2>
+<p>Sage, 3-way matching in accounts payable, published April 11, 2025: <a href="https://www.sage.com/en-us/blog/3-way-matching-in-accounts-payable/">sage.com/en-us/blog/3-way-matching-in-accounts-payable</a>. It defines the match as a comparison of the purchase order, the vendor invoice, and the receiving report before payment is authorised, and sets out the gather, compare, resolve, then pay steps.</p>
+<p>Ramp, What Is 3-way Matching in Accounts Payable: <a href="https://ramp.com/blog/accounts-payable/3-way-match">ramp.com/blog/accounts-payable/3-way-match</a>. It describes the same three documents, the hold-and-resolve path for price and quantity gaps, and where two-way and four-way matching fit instead.</p>
+<footer>The Buyer's Edge, procurement for small and medium businesses. This tool does arithmetic on numbers you enter. It doesn't promise savings and it isn't accounting or legal advice.</footer>
+</main>
+<script type="module">
+import {calculateMatch} from "./core.js";
+const $=id=>document.getElementById(id);
+const money=n=>(n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=id=>$(id).value.trim()===""?0:Number($(id).value);
+function row(l,v){return `<tr><td>${l}</td><td class="num">${v}</td></tr>`}
+$("sample").onclick=()=>{$("poQty").value=500;$("poPrice").value=12.40;$("receivedQty").value=460;$("invoiceQty").value=500;$("invoicePrice").value=13.10;$("extra").value=85;$("run").click()};
+$("run").onclick=()=>{
+ const r=calculateMatch({poQty:num("poQty"),poPrice:num("poPrice"),receivedQty:num("receivedQty"),invoiceQty:num("invoiceQty"),invoicePrice:num("invoicePrice"),extraCharges:num("extra")});
+ if(!r.ok){$("errors").innerHTML=r.errors.map(e=>`<p>${e}</p>`).join("");$("results").innerHTML="";return}
+ $("errors").innerHTML="";
+ let h="<table>"+row("Purchase order line value",money(r.poValue))+row("Amount safe to pay for goods",money(r.safeToPay))+row("Invoice goods amount",money(r.invoiceGoods))+row("Full invoice amount",money(r.totalInvoice))+row("Amount to hold",money(r.amountToHold))+row("Quantity billed beyond received",r.qtyBeyondReceived.toLocaleString())+row("Value of quantity beyond received",money(r.qtyBeyondValue))+row("Price difference on units received",money(r.priceVarianceOnReceived))+row("Quantity still short",r.shortQty.toLocaleString())+row("Short quantity at order price",money(r.shortValueAtPo))+"</table>";
+ if(r.flags.length)h+="<p><strong>Flags</strong></p><ul>"+r.flags.map(f=>`<li>${f}</li>`).join("")+"</ul>";
+ h+="<p>"+r.reading+"</p>"; $("results").innerHTML=h;
+};
+</script></body></html>
